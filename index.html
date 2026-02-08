@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Fazeera Cintaku</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="heart-loader"></div>
+            <p class="loading-text">Menyiapkan Untuk Cintakuw... <span id="progress">0%</span></p>
+        </div>
+    </div>
+
+    <audio id="musik" loop>
+        <source src="musicUltah.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="hearts-container" id="hearts-bg"></div>
+
+    <div class="container">
+        <div id="slide1" class="slide active">
+            <div class="card glass">
+                <div id="countdown-box">
+                    <h1 class="title">Tunggu yahh bidadarikuw...</h1>
+                    <div class="timer">
+                        <span id="seconds">10</span> Detik
+                    </div>
+                    <p class="message">rawrrr...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide2" class="slide">
+            <div class="card glass">
+                <h2 class="subtitle">Locked 🔒</h2>
+                <p class="message">Masukkan Kode Rahasia:</p>
+                <input type="password" id="pin-input" class="input-style" maxlength="8">
+                <p id="pin-error" style="color:red; font-size:0.9rem; min-height:20px;"></p>
+                <button onclick="cekPin()" class="btn-primary" style="margin-top:10px">Buka Kunci 🔓</button>
+            </div>
+        </div>
+
+        <div id="slide25" class="slide">
+            <div class="card glass">
+                <h1 class="handwriting" style="font-size: 3rem; margin-bottom: 10px; animation: bounceIn 1s;">Happy Birthday!</h1>
+                <h2 class="subtitle" style="font-size: 1.2rem;">To My Favorite Person ❤️</h2>
+                <div class="profile-glow">
+                    <img src="img/foto4.jpeg" alt="Birthday Girl">
+                </div>
+                <p class="message" style="margin-top: 15px;">Selamat Ulang Tahun Bidadari Cintakuw 🎉🥳💖🥰😘😍</p>
+                <button onclick="nextSlide(3)" class="btn-primary" style="margin-top: 20px;">Lanjut Main Ehehehew 🎮</button>
+            </div>
+        </div>
+
+        <div id="slide3" class="slide">
+            <div class="card glass">
+                <h2 class="subtitle">Mission: Cintakuw 🎮</h2>
+                <p class="message">Temukan 3 pasang foto yahh ehehew:</p>
+                <div class="game-board" id="gameBoard"></div>
+                <p id="game-msg" style="color:#d81b60; font-weight:bold; margin-top:10px;"></p>
+                <button id="btn-lanjut-game" onclick="nextSlide(4)" class="btn-primary" style="display:none">Lanjut Sayangkuw 😍❤️</button>
+            </div>
+        </div>
+
+        <div id="slide4" class="slide">
+            <div class="card glass">
+                <h2 class="subtitle">Jawab Jujur 🤨</h2>
+                <p class="message">Kamu kangen gak sama aku?</p>
+                <div class="btn-group-funny">
+                    <button class="btn-primary" onclick="nextSlide(5)">Kangen Banget! 🥺</button>
+                    <button class="btn-secondary btn-kabur" onmouseover="kabur(this)" onclick="kabur(this)">Enggak 😜</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide5" class="slide">
+            <div class="card glass">
+                <div class="scrollable-content">
+                    <h1 class="handwriting">Untuk Kamu...</h1>
+                    <p class="letter" id="typing-text"></p>
+                </div>
+                <button onclick="nextSlide(6)" class="btn-secondary">Suatu hari nanti, fufufu <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div id="slide6" class="slide">
+            <div class="card glass" style="background: transparent; box-shadow: none; border: none;">
+                <h2 class="subtitle" style="color: white; text-shadow: 0 2px 5px rgba(0,0,0,0.2);">Tiket Spesial ✈️</h2>
+                <div class="ticket-3d-wrapper" onclick="nextSlide(7)">
+                    <div class="ticket-3d">
+                        <div class="ticket-left">
+                            <div class="plane-window">
+                                <div class="window-glass">
+                                    <i class="fas fa-cloud cloud-1"></i>
+                                    <i class="fas fa-cloud cloud-2"></i>
+                                    <i class="fas fa-plane plane-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ticket-right">
+                            <div class="ticket-header-new">
+                                <span class="airline">LOVE AIRLINES <i class="fas fa-heart"></i></span>
+                                <span class="class-vip">VIP CLASS</span>
+                            </div>
+                            <div class="flight-route-3d">
+                                <div class="city-code">Aceh</div>
+                                <div class="flight-line">
+                                    <i class="fas fa-plane"></i>
+                                    <div class="line-dotted"></div>
+                                </div>
+                                <div class="city-code">KL</div>
+                            </div>
+                            <div class="ticket-details-new">
+                                <div class="detail-box">
+                                    <span class="lbl">PASSENGER</span>
+                                    <span class="val">My Soulmate</span>
+                                </div>
+                                <div class="detail-box">
+                                    <span class="lbl">DATE</span>
+                                    <span class="val">Forever</span>
+                                </div>
+                                <div class="detail-box">
+                                    <span class="lbl">SEAT</span>
+                                    <span class="val">09</span>
+                                </div>
+                            </div>
+                            <div class="barcode-3d"></div>
+                            <div class="scan-line"></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="blink-text" style="color: white; margin-top: 20px;">Klik tiket sayangkuw ❤️</p>
+            </div>
+        </div>
+
+        <div id="slide7" class="slide">
+            <h2 class="handwriting" style="color: white; margin-bottom: 20px; font-size: 2.5rem; text-shadow: 0 2px 5px rgba(0,0,0,0.3);">Pesona Kamu ✨</h2>
+            <div class="carousel-container">
+                <div class="carousel-3d" id="carousel3d">
+                    <figure><img src="img/foto4.jpeg" alt="Foto 1"><span class="caption">My Angel, My Future, My Love, My Bini 🥰</span></figure>
+                    <figure><img src="img/foto7.jpeg" alt="Foto 2"><span class="caption">Masya Allah Bidadariku 🤗</span></figure>
+                    <figure><img src="img/foto8.jpeg" alt="Foto 3"><span class="caption">aaaa jadi salting deh!💖</span></figure>
+                    <figure><img src="img/foto5.jpeg" alt="Foto 4"><span class="caption">Tatapannya 😳</span></figure>
+                    <figure><img src="img/foto6.jpeg" alt="Foto 5"><span class="caption">Ngambeknya gemesh buanget😖</span></figure>
+                    <figure><img src="img/foto1.jpeg" alt="Foto 6"><span class="caption">Cantik Banget 💗</span></figure>
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button onclick="rotateCarousel(-1)" class="btn-control"><i class="fas fa-arrow-left"></i></button>
+                <button onclick="nextSlide(8)" class="btn-primary" style="padding: 10px 30px; width:auto;">Lanjut Kenangan Kita🎮</button>
+                <button onclick="rotateCarousel(1)" class="btn-control"><i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div id="slide8" class="slide">
+            <div class="card glass">
+                <h2 class="subtitle">Momen Gaming Kita Cintakuw 🎮</h2>
+                <div class="stack-container" id="stack-container">
+                    <div class="stack-card" onclick="throwCard(this)" style="z-index: 10; transform: rotate(-3deg);">
+                        <img src="img/game1.jpeg" alt="Game 1"><div class="card-info"><h3></h3><p>nostalgia aaaaa 🥹</p></div>
+                    </div>
+                    <div class="stack-card" onclick="throwCard(this)" style="z-index: 9; transform: rotate(2deg);">
+                        <img src="img/foto11.jpeg" alt="Game 2"><div class="card-info"><h3></h3><p>duo couple the best ehehew💞</p></div>
+                    </div>
+                    <div class="stack-card" onclick="throwCard(this)" style="z-index: 8; transform: rotate(-4deg);">
+                        <img src="img/game4.jpeg" alt="Game 3"><div class="card-info"><h3></h3><p>piyuww cocok banget 😍</p></div>
+                    </div>
+                    <div class="stack-card" onclick="throwCard(this)" style="z-index: 7; transform: rotate(3deg);">
+                        <img src="img/game5.jpeg" alt="Game 4"><div class="card-info"><h3></h3><p>mancing bareng ❤️</p></div>
+                    </div>
+                    <div class="stack-card" onclick="throwCard(this)" style="z-index: 6; transform: rotate(-2deg);">
+                        <img src="img/game3.jpeg" alt="Game 5"><div class="card-info"><h3></h3><p>foto bareng 💕</p></div>
+                    </div>
+                    <div class="stack-card" onclick="throwCard(this)" style="z-index: 5; transform: rotate(4deg);">
+                        <img src="img/game2.jpeg" alt="Game 6"><div class="card-info"><h3></h3><p>perang sausajeje berdua xixi🤣</p></div>
+                    </div>
+                    <div class="stack-card" onclick="throwCard(this)" style="z-index: 4; transform: rotate(-3deg);">
+                        <img src="img/game7.jpeg" alt="Game 7"><div class="card-info"><h3></h3><p>aaaa udah lama yahh😖</p></div>
+                    </div>
+                    <div class="stack-card" onclick="throwCard(this)" style="z-index: 3; transform: rotate(2deg);">
+                        <img src="img/game10.jpeg" alt="Game 8"><div class="card-info"><h3></h3><p>uwuww~ 😘</p></div>
+                    </div>
+                    <div class="stack-card" onclick="throwCard(this)" style="z-index: 2; transform: rotate(-4deg);">
+                        <img src="img/game8.jpeg" alt="Game 9"><div class="card-info"><h3></h3><p>awww~ pada masa itu 🫣</p></div>
+                    </div>
+                    <div class="stack-card" onclick="throwCard(this)" style="z-index: 1; transform: rotate(1deg);">
+                        <img src="img/game9.jpeg" alt="Game 10"><div class="card-info"><h3></h3><p>GGWP cintakuw❤️</p></div>
+                    </div>
+                </div>
+                <p class="message" style="margin-top: 15px; font-size: 0.9rem;">Geser semua kartu sampai habis!</p>
+                <button id="btn-final-reward" onclick="nextSlide('Music')" class="btn-primary" style="display:none; margin-top:20px;">Lanjut Mendengarkan Music Favorit nya Cintakuw🎶❤️</button>
+            </div>
+        </div>
+
+       <div id="slideMusic" class="slide">
+    <div class="card glass spotify-card">
+        <div class="spotify-header">
+            <i class="fas fa-chevron-down"></i>
+            <span>NOW PLAYING</span>
+            <i class="fas fa-ellipsis-h"></i>
+        </div>
+
+        <div class="main-disk-container">
+            <div class="glowing-disk">
+                <img src="img/foto1.jpeg" class="disk-image"> <div class="center-hole"></div>
+            </div>
+        </div>
+
+        <div class="text-left" style="width: 100%; margin-top: 20px; padding: 0 10px;">
+            <h2 class="spotify-title">Your Favorite Tunes 🎵</h2>
+            <p class="spotify-subtitle">Special Playlist for You</p>
+        </div>
+
+        <div class="spotify-playlist">
+            
+            <div class="track-item" onclick="toggleMusic(1)">
+                <div class="track-img-box">
+                    <img src="img/terbuang.jpg" id="cover1">
+                    <div class="playing-indicator" id="eq1">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <div class="track-info">
+                    <h3 class="track-title">Terbuang Dalam Waktu</h3>
+                    <p class="track-artist">Barasuara</p>
+                </div>
+                <div class="track-controls">
+                    <button class="btn-spotify-play">
+                        <i class="fas fa-play" id="icon1"></i>
+                    </button>
+                </div>
+                <audio id="song1" src="terbuang.mp3"></audio>
+            </div>
+
+            <div class="track-item" onclick="toggleMusic(2)">
+                <div class="track-img-box">
+                    <img src="img/sabrina.webp" id="cover2">
+                    <div class="playing-indicator" id="eq2">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <div class="track-info">
+                    <h3 class="track-title">Nobody's Son</h3>
+                    <p class="track-artist">Sabrina Carpenter</p>
+                </div>
+                <div class="track-controls">
+                    <button class="btn-spotify-play">
+                        <i class="fas fa-play" id="icon2"></i>
+                    </button>
+                </div>
+                <audio id="song2" src="nobody.mp3"></audio>
+            </div>
+
+            <div class="track-item" onclick="toggleMusic(3)">
+                <div class="track-img-box">
+                    <img src="img/bts.jpg" id="cover3">
+                    <div class="playing-indicator" id="eq3">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <div class="track-info">
+                    <h3 class="track-title">RUN</h3>
+                    <p class="track-artist">BTS</p>
+                </div>
+                <div class="track-controls">
+                    <button class="btn-spotify-play">
+                        <i class="fas fa-play" id="icon3"></i>
+                    </button>
+                </div>
+                <audio id="song3" src="run.mp3"></audio>
+            </div>
+
+        </div>
+
+        <button onclick="stopAllMusic(); nextSlide(9)" class="btn-spotify-next">
+            Lanjut Tiup Lilin <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+</div>
+
+        <div id="slide9" class="slide">
+            <div class="cake-wrapper">
+                <h1 id="wish-text" class="cake-title">Make a Wish! ✨</h1>
+                <div class="cake-body">
+                    <div class="plate"></div>
+                    <div class="layer layer-bottom"></div><div class="layer layer-middle"></div><div class="layer layer-top"></div>
+                    <div class="icing"><div class="drip"></div><div class="drip"></div><div class="drip"></div><div class="drip"></div></div>
+                    <div class="candle-container"><div class="candle-stick"></div><div class="flame" id="api-lilin"></div></div>
+                </div>
+                <div class="action-area">
+                    <button onclick="tiupLilin()" id="btn-tiup" class="btn-glow">Tiup Lilinnya Sayangku 💨</button>
+                    <button onclick="nextSlide(10)" id="btn-lanjut-surat" class="btn-primary" style="display:none; margin-top:20px; width:auto; padding: 15px 30px;">Baca Surat Terakhir 💌</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="slide10" class="slide">
+            <div class="card glass" style="max-width: 500px;">
+                <h2 class="handwriting" style="font-size: 2.5rem; margin-bottom: 10px;">Dear, Sayangku...</h2>
+                <div class="special-letter-box">
+                    <div class="paper-content">
+                        <p>Untuk Kamu Bidadarikuwww, Pemilik Notifikasi Favoritku... 🥰😘💕❤️</p>
+                        <p>Selamat ulang tahun, Sayang...🥳🥳🎉🎉</p>
+                        <p>Hari ini, di detik ini, aku ingin menjadi orang pertama yang mengirimkan doa, meski aku tidak bisa menjadi orang pertama yang memelukmu.</p>
+                        <p>Jujur, rasanya campur aduk hari ini. Ada rasa bahagia yang meledak-ledak karena dunia merayakan kehadiranmu hari ini. Aku bersyukur semesta “mengizinkan” kita bertemu di ruang maya ini, di antara ribuan kemungkinan yang ada. Kamu adalah kebetulan terindah yang pernah mampir di hidupku, dan menetap di hatiku.</p>
+                        <p>Tapi, aku tidak akan bohong, ada juga rasa sedih yang menyelip diam-diam. Sedih karena di hari sespesial ini, aku cuma bisa menatapmu lewat foto-foto mu. Sedih karena aku tidak bisa ada di sana untuk meniup lilin bersamamu, memotong kue pertamamu, atau sekadar menghapus sisa krim di sudut bibirmu. Jarak ini kadang jahat ya? Dia membiarkan hati kita berdekatan, tapi membiarkan raga kita berjauhan.</p>
+                        <p>Namun, sayangkuw, percayalah. Meski kita terhalang kilometer dan hanya terhubung oleh sinyal, doaku untukmu tidak pernah putus.</p>
+                        <p>Terima kasih sudah bertahan sejauh ini. Terima kasih sudah bersabar dengan keterbatasan kita, dengan sinyal yang kadang hilang, dengan rindu yang seringkali cuma bisa diredam, dan dengan peluk yang cuma bisa dikirim lewat stiker.</p>
+                        <p>Aku harap kamu tahu, kamu itu istimewa. Kamu adalah alasan kenapa aku selalu mengecek handphone. Kamu adalah alasan kenapa aku rela begadang cuma untuk menemani kamu sampai tertidur.</p>
+                        <p>Semoga di usiamu yang baru ini, kamu semakin bahagia. Semoga suatu hari nanti, "jarak" bukan lagi musuh kita, tapi cuma cerita masa lalu yang kita tertawakan sambil duduk bersebelahan.</p>
+                        <p>Tunggu aku ya? Mari kita berjuang sampai hari itu tiba. Sampai saat itu, biarkan doa ini memelukmu erat-erat mewakiliku.</p>
+                        <p>Selamat ulang tahun, sayangku bidadari cintaku, my future kuu, my favorite person🥰😘💕❤️😍🥳🎉.</p>
+                        <p><i>I love you, more than the distance between us❤️🩷💞💖💓.</i></p>
+                        <p style="text-align: right; margin-top: 10px; font-weight: bold;">- Muyassar✨</p>
+                    </div>
+                    <i class="fas fa-heart floating-icon i1"></i>
+                    <i class="fas fa-star floating-icon i2"></i>
+                    <i class="fas fa-gem floating-icon i3"></i>
+                </div>
+                <p class="message" style="margin-top: 15px;">Kabari aku kalau udah baca yahh cintakuw...🥰😘💖</p>
+                <a href="https://wa.me/6285189405376?text=Sayangkuw,%20makasih%20banget%20websitenya!%20Aku%20terharu%20bacanya%20aaaaaa%20muwahhh%20muyessyerr%20cintakuwww%20lopyuuu%20kesayangankuuuw%20" target="_blank" class="btn-wa-premium-final"><i class="fab fa-whatsapp"></i>Klik untuk menuju WA kuww </a>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
